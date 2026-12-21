@@ -11,6 +11,7 @@ class Item(BaseModel):
     password: str
 
     model_config = ConfigDict(
+         extra="forbid",
         json_schema_extra={  # 在 API 文档中显示示例
             "examples": [
                 {
@@ -29,11 +30,4 @@ async def root():
 
 @app.post("/items")
 async def create_item(item:Item):
-    print(item)
-    print(item.name)
-    item_dict = item.model_dump()
-    print(item_dict)
-    item_json = item.model_dump_json()
-    print(item_json)
-    # return {"item": item.model_dump(exclude={"password"})} # 排除密码字段
     return {"item": item}
